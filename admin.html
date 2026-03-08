@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Generator Link Tamu</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        #hasil {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Generator Link Tamu</h2>
+
+    <input type="text" id="nama" placeholder="Masukkan Nama Tamu">
+
+    <br>
+
+    <button onclick="buatLink()">Buat Link</button>
+
+    <p id="hasil"></p>
+
+    <script>
+
+        function buatLink() {
+
+            let nama = document.getElementById("nama").value;
+
+            if (nama == "") {
+                alert("Isi nama dulu");
+                return;
+            }
+
+            let encode = encodeURIComponent(nama);
+
+            let link = "https://mdinvitation9-rgb.github.io/Gojali-Ribka/?to=" + encode;
+
+            document.getElementById("hasil").innerHTML = link;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
